@@ -1,65 +1,97 @@
-import Image from "next/image";
+import { Download, ShieldCheck, Camera, HardDrive } from "lucide-react";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-gray-50 text-gray-900 font-sans">
+      {/* Hero Section */}
+      <header className="bg-gradient-to-r from-blue-700 to-indigo-800 py-20 px-6 text-center text-white">
+        <h1 className="text-5xl font-extrabold mb-4 tracking-tight">
+          Mapeo de Atajos
+        </h1>
+        <p className="text-xl max-w-2xl mx-auto opacity-90">
+          Captura dual discreta y segura activada por botones físicos. Diseñado
+          para situaciones de emergencia y persistencia total de datos.
+        </p>
+        <div className="mt-10">
+          <a
+            href="https://drive.google.com/file/d/1TTLZSJ70j5qRYoPwLLCfSGU1OL5Jv2Wt/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transition-all flex items-center justify-center gap-2 w-max mx-auto"
+            download
+          >
+            <Download size={24} />
+            Descargar APK (v1.0.0)
+          </a>
+        </div>
+      </header>
+
+      {/* Características Técnicas */}
+      <section className="py-20 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+        <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div className="text-blue-600 mb-4">
+            <Camera size={40} />
+          </div>
+          <h3 className="text-xl font-bold mb-2">Grabación Dual</h3>
+          <p className="text-gray-600">
+            Captura simultánea de cámara frontal y trasera en archivos
+            independientes (.ts).
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div className="text-indigo-600 mb-4">
+            <HardDrive size={40} />
+          </div>
+          <h3 className="text-xl font-bold mb-2">Persistencia Total</h3>
+          <p className="text-gray-600">
+            Uso de formato MPEG-TS para evitar archivos corruptos si el móvil se
+            apaga.
+          </p>
         </div>
-      </main>
+
+        <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div className="text-orange-500 mb-4">
+            <ShieldCheck size={40} />
+          </div>
+          <h3 className="text-xl font-bold mb-2">Accesibilidad</h3>
+          <p className="text-gray-600">
+            Detección inteligente de pulsaciones largas o dobles con la pantalla
+            apagada.
+          </p>
+        </div>
+      </section>
+
+      {/* Resumen del Stack Tecnológico */}
+      <section className="bg-gray-100 py-16 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-bold mb-8 text-center">
+            Arquitectura del Proyecto
+          </h2>
+          <div className="space-y-4">
+            <div className="flex justify-between border-b border-gray-200 pb-2">
+              <span className="font-semibold text-gray-700">Lenguaje:</span>
+              <span className="text-gray-600">Kotlin (Android Jetpack)</span>
+            </div>
+            <div className="flex justify-between border-b border-gray-200 pb-2">
+              <span className="font-semibold text-gray-700">Cámara:</span>
+              <span className="text-gray-600">
+                CameraX API & Concurrent Cameras
+              </span>
+            </div>
+            <div className="flex justify-between border-b border-gray-200 pb-2">
+              <span className="font-semibold text-gray-700">Servicios:</span>
+              <span className="text-gray-600">
+                Foreground Service & Accessibility Service
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="py-10 text-center text-gray-500 text-sm">
+        © 2026 Mapeo de Atajos - Proyecto Código Abierto
+      </footer>
     </div>
   );
 }
